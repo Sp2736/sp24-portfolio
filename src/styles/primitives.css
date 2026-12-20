@@ -1,0 +1,165 @@
+/* Architectural material surfaces and tactile controls */
+
+.sp-surface {
+  border: 1px solid var(--color-structure);
+  border-radius: var(--radius-card);
+  color: var(--color-ink);
+  min-width: 0;
+}
+
+.sp-surface--flat {
+  background-color: var(--color-surface);
+  box-shadow: var(--shadow-flat);
+}
+
+.sp-surface--raised {
+  background-color: var(--color-surface-raised);
+  box-shadow: var(--shadow-raised);
+}
+
+.sp-surface--recessed {
+  background-color: var(--color-surface);
+  box-shadow: var(--shadow-recessed);
+}
+
+.sp-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  min-height: 44px;
+  min-width: 44px;
+  border-radius: var(--radius-control);
+  border: 1px solid var(--color-control-border);
+  font-family: var(--font-sans);
+  font-size: var(--text-small);
+  font-weight: 500;
+  line-height: 1.25;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background-color var(--duration-control) var(--ease-architectural),
+    border-color var(--duration-control) var(--ease-architectural),
+    box-shadow var(--duration-feedback) var(--ease-architectural),
+    transform var(--duration-feedback) var(--ease-architectural);
+}
+
+.sp-btn--standard {
+  padding: 0.625rem 1rem;
+}
+
+.sp-btn--compact {
+  padding: 0.5rem 0.75rem;
+  font-size: var(--text-annotation);
+}
+
+.sp-btn--primary {
+  background-color: var(--color-ink);
+  border-color: var(--color-ink);
+  color: var(--color-surface-raised);
+  box-shadow: var(--shadow-raised);
+}
+
+.sp-btn--primary:hover:not(:disabled) {
+  background-color: #3a3d3a;
+  border-color: #3a3d3a;
+}
+
+.sp-btn--primary:active:not(:disabled) {
+  box-shadow: var(--shadow-recessed);
+  transform: translateY(1px);
+}
+
+.sp-btn--secondary {
+  background-color: var(--color-surface-raised);
+  border-color: var(--color-control-border);
+  color: var(--color-ink);
+  box-shadow: var(--shadow-raised);
+}
+
+.sp-btn--secondary:hover:not(:disabled) {
+  background-color: var(--color-canvas);
+  border-color: var(--color-ink);
+}
+
+.sp-btn--secondary:active:not(:disabled) {
+  background-color: var(--color-surface);
+  box-shadow: var(--shadow-recessed);
+  transform: translateY(1px);
+}
+
+.sp-btn--quiet {
+  background-color: transparent;
+  border-color: transparent;
+  color: var(--color-ink);
+  box-shadow: none;
+}
+
+.sp-btn--quiet:hover:not(:disabled) {
+  background-color: var(--color-surface);
+  border-color: var(--color-structure);
+}
+
+.sp-btn--quiet:active:not(:disabled) {
+  background-color: var(--color-surface);
+  box-shadow: var(--shadow-recessed);
+}
+
+.sp-btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+.sp-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  padding: 0.1875rem 0.5rem;
+  border-radius: var(--radius-detail);
+  border: 1px solid var(--color-structure);
+  font-family: var(--font-sans);
+  font-size: var(--text-annotation);
+  font-weight: 500;
+  line-height: 1.4;
+  letter-spacing: 0.02em;
+}
+
+.sp-badge--neutral {
+  background-color: var(--color-surface);
+  color: var(--color-ink);
+  border-color: var(--color-control-border);
+}
+
+.sp-badge--accent {
+  background-color: var(--color-surface-raised);
+  color: var(--color-accent-ink);
+  border-color: var(--color-accent);
+}
+
+.sp-badge--success {
+  background-color: var(--color-surface-raised);
+  color: var(--color-success);
+  border-color: var(--color-success);
+}
+
+.sp-badge--warning {
+  background-color: var(--color-surface-raised);
+  color: var(--color-warning);
+  border-color: var(--color-warning);
+}
+
+.sp-badge--danger {
+  background-color: var(--color-surface-raised);
+  color: var(--color-danger);
+  border-color: var(--color-danger);
+}
+
+@media (forced-colors: active) {
+  .sp-surface,
+  .sp-btn,
+  .sp-badge {
+    border: 1px solid ButtonText;
+    box-shadow: none;
+  }
+}
