@@ -4,10 +4,10 @@
 <style>
 .room2,.room3,.light2,.light3,.rail2,.rail3{opacity:0}
 @media (prefers-reduced-motion:no-preference){
-.room1,.light1,.rail1{animation:phase1 4.8s ease-in-out both}
-.room2,.light2,.rail2{animation:phase2 4.8s ease-in-out both}
-.room3,.light3,.rail3{animation:phase3 4.8s ease-in-out both}
-.dot{animation:travel 4.8s ease-in-out both}
+.room1,.light1,.rail1{animation:phase1 4.8s ease-in-out infinite both}
+.room2,.light2,.rail2{animation:phase2 4.8s ease-in-out infinite both}
+.room3,.light3,.rail3{animation:phase3 4.8s ease-in-out infinite both}
+.dot{animation:travel 4.8s ease-in-out infinite both}
 @keyframes phase1{0%,28%{opacity:1}36%,100%{opacity:0}}
 @keyframes phase2{0%,28%{opacity:0}36%,62%{opacity:1}70%,100%{opacity:0}}
 @keyframes phase3{0%,62%{opacity:0}70%,100%{opacity:1}}
