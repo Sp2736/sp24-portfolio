@@ -1,0 +1,36 @@
+# Dependencies
+/node_modules
+/.pnp
+.pnp.*
+
+# Next.js build outputs
+/.next/
+/out/
+/build/
+next-env.d.ts
+
+# TypeScript incremental build info
+*.tsbuildinfo
+
+# Test coverage
+/coverage/
+/.test-dist/
+
+# Local environment files and secrets
+.env
+.env.*
+!.env.example
+
+# Vercel local state
+.vercel/
+
+# Logs and package manager debug output
+npm-debug.log*
+*.log
+
+# OS and editor scratch files
+.DS_Store
+Thumbs.db
+
+# module-work
+/module-work
