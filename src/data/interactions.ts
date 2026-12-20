@@ -1,0 +1,88 @@
+import type { Interaction } from "../domain";
+
+export const INTERACTIONS: readonly Interaction[] = [
+  {
+    id: "morning-bed",
+    chapterId: "morning",
+    objectId: "bed",
+    contentIds: ["personal-intro"],
+    label: "Introduction",
+  },
+  {
+    id: "commute-headphones",
+    chapterId: "commute",
+    objectId: "headphones",
+    contentIds: ["music-playlists-pending"],
+    label: "Music collections",
+  },
+  {
+    id: "college-desk",
+    chapterId: "college",
+    objectId: "classroom-desk",
+    contentIds: ["education-pending"],
+    label: "Education",
+  },
+  {
+    id: "lab-workstation",
+    chapterId: "laboratory",
+    objectId: "lab-workstation",
+    contentIds: ["projects-pending", "research-pending", "achievements-pending"],
+    label: "Projects & research",
+  },
+  {
+    id: "library-bookshelf",
+    chapterId: "library",
+    objectId: "bookshelf",
+    contentIds: ["reading-pending", "certifications-pending"],
+    label: "Books & certifications",
+  },
+  {
+    id: "memories-camera",
+    chapterId: "memories",
+    objectId: "camera",
+    contentIds: ["photography-pending"],
+    label: "Travel photography",
+  },
+  {
+    id: "gym-weights",
+    chapterId: "gym",
+    objectId: "weights",
+    contentIds: ["fitness-pending"],
+    label: "Training routine",
+  },
+  {
+    id: "professional-desk",
+    chapterId: "professional",
+    objectId: "office-desk",
+    contentIds: ["professional-portfolio-link", "experience-pending"],
+    label: "Professional portfolio",
+  },
+  {
+    id: "engineering-monitors",
+    chapterId: "engineering",
+    objectId: "developer-monitors",
+    contentIds: ["engineering-github", "engineering-leetcode-pending"],
+    label: "GitHub & LeetCode",
+  },
+  {
+    id: "creative-notebook",
+    chapterId: "creative",
+    objectId: "notebook",
+    contentIds: ["creative-writing-pending"],
+    label: "Writings",
+  },
+  {
+    id: "creative-instrument",
+    chapterId: "creative",
+    objectId: "instrument",
+    contentIds: ["creative-composition-pending"],
+    label: "Compositions",
+  },
+  {
+    id: "closing-nightstand",
+    chapterId: "closing",
+    objectId: "nightstand",
+    contentIds: ["closing-contact"],
+    label: "Closing & links",
+  },
+];
