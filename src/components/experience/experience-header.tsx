@@ -24,8 +24,11 @@ export function ExperienceHeader({
       </div>
 
       <div className={styles.headerMeta}>
-        <span className={styles.headerClock} aria-live="polite">
+        <span className={styles.headerClock}>
           {formattedTime} — {chapterTitle}
+        </span>
+        <span className={styles.srOnly} aria-live="polite">
+          {chapterTitle}
         </span>
         <span className={styles.soundStatus}>
           Soundtrack not yet available
