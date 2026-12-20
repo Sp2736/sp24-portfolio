@@ -1,8 +1,7 @@
 "use client";
 
-import { useState } from "react";
+import { useRef } from "react";
 import { experienceRegistry } from "@/data";
-import type { ChapterId } from "@/domain";
 import {
   formatClock,
   getAdjacentChapter,
@@ -14,16 +13,22 @@ import { ChapterNavigation } from "./chapter-navigation";
 import { ChapterPanel } from "./chapter-panel";
 import { ExperienceHeader } from "./experience-header";
 import { RoomStage } from "./room-stage";
+import { useExperienceController } from "./use-experience-controller";
+import { useStageWheelNavigation } from "./use-stage-wheel-navigation";
 import styles from "./experience-shell.module.css";
 
 export function ExperienceShell() {
-  const chapters = experienceRegistry.chapters;
-  const initialChapterId: ChapterId = chapters[0]?.id ?? "morning";
-  const [selectedChapterId, setSelectedChapterId] =
-    useState<ChapterId>(initialChapterId);
+  const stageRef = useRef<HTMLElement | null>(null);
+  const { controller, snapshot } = useExperienceController(experienceRegistry);
+  const isWheelHintVisible = useStageWheelNavigation({
+    stageRef,
+    controller,
+    registry: experienceRegistry,
+  });
 
+  const chapters = experienceRegistry.chapters;
   const currentChapter =
-    getChapterById(experienceRegistry, selectedChapterId) ?? chapters[0];
+    getChapterById(experienceRegistry, snapshot.chapterId) ?? chapters[0];
   const chapterIndex = chapters.findIndex((c) => c.id === currentChapter.id);
   const chapterNumber = chapterIndex >= 0 ? chapterIndex + 1 : 1;
   const totalChapters = chapters.length;
@@ -44,13 +49,8 @@ export function ExperienceShell() {
   const portfolioLink = experienceRegistry.identity.links.find(
     (link) => link.kind === "portfolio",
   );
-  const formattedTime = formatClock(currentChapter.startMinute);
-
-  function handleSelectChapter(chapterId: ChapterId) {
-    if (getChapterById(experienceRegistry, chapterId)) {
-      setSelectedChapterId(chapterId);
-    }
-  }
+  const currentClock = formatClock(snapshot.minute);
+  const anchorClock = formatClock(currentChapter.startMinute);
 
   return (
     <div className={styles.shell}>
@@ -62,23 +62,26 @@ export function ExperienceShell() {
         title="SP/24"
         descriptor="A day in the life"
         chapterTitle={currentChapter.title}
-        formattedTime={formattedTime}
+        formattedTime={currentClock}
         portfolioLink={portfolioLink}
       />
 
       <main className={styles.workspace}>
         <RoomStage
+          stageRef={stageRef}
+          controller={controller}
           chapterNumber={chapterNumber}
           totalChapters={totalChapters}
           roomTitle={room?.title ?? currentChapter.roomId}
           accentToken={currentChapter.accentToken}
+          wheelHintVisible={isWheelHintVisible}
         />
 
         <ChapterPanel
           chapter={currentChapter}
           chapterNumber={chapterNumber}
           totalChapters={totalChapters}
-          formattedTime={formattedTime}
+          formattedTime={anchorClock}
           roomTitle={room?.title ?? currentChapter.roomId}
           content={content}
         />
@@ -86,16 +89,16 @@ export function ExperienceShell() {
 
       <ChapterNavigation
         chapters={chapters}
+        bounds={experienceRegistry.bounds}
+        minute={snapshot.minute}
         activeChapterId={currentChapter.id}
+        activeChapterTitle={currentChapter.title}
         hasPrevious={Boolean(previousChapter)}
         hasNext={Boolean(nextChapter)}
-        onSelectChapter={handleSelectChapter}
-        onPrevious={() => {
-          if (previousChapter) handleSelectChapter(previousChapter.id);
-        }}
-        onNext={() => {
-          if (nextChapter) handleSelectChapter(nextChapter.id);
-        }}
+        onSelectChapter={(chapterId) => controller.selectChapter(chapterId, "chapter")}
+        onChangeMinute={(minute) => controller.setMinute(minute, "scrub")}
+        onPrevious={() => controller.previous("previous")}
+        onNext={() => controller.next("next")}
       />
     </div>
   );

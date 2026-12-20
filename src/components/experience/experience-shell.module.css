@@ -132,12 +132,33 @@
   color: var(--color-ink);
 }
 
+.stageWheelHint {
+  margin-left: auto;
+  font-family: var(--font-mono);
+  font-size: var(--text-annotation);
+  color: var(--color-ink-muted);
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
 .stageViewport {
   display: flex;
   flex: 1 1 auto;
-  align-items: center;
+  align-items: stretch;
   justify-content: center;
-  min-height: 0;
+  width: 100%;
+  min-width: 0;
+  min-height: 220px;
 }
 
 .placeholder {
@@ -253,14 +274,65 @@
 }
 
 .navigation {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-3) var(--space-page-gutter);
+  border-top: 1px solid var(--color-structure);
+  background-color: var(--color-surface);
+}
+
+.scrubberRow {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-width: 0;
+}
+
+.scrubberLabel {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.scrubberBound,
+.scrubberReadout {
+  font-family: var(--font-mono);
+  font-size: var(--text-annotation);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  color: var(--color-ink-muted);
+}
+
+.scrubberReadout {
+  color: var(--color-ink);
+  font-weight: 500;
+}
+
+.scrubberNextDay {
+  font-size: 0.6875rem;
+}
+
+.scrubberInput {
+  flex: 1 1 auto;
+  min-width: 0;
+  min-height: 28px;
+  margin: 0;
+  accent-color: var(--color-ink);
+  cursor: pointer;
+}
+
+.chapterControlsRow {
   display: grid;
   grid-template-columns: auto minmax(0, 1fr) auto;
   align-items: center;
   gap: var(--space-3);
-  min-height: 80px;
-  padding: var(--space-3) var(--space-page-gutter);
-  border-top: 1px solid var(--color-structure);
-  background-color: var(--color-surface);
 }
 
 .chapterStrip {
