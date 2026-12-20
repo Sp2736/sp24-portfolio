@@ -96,6 +96,12 @@ The first milestone is deliberately small: **one room, three configurations, one
 
 There is no application to run yet. Install, development, and build commands will be documented here once the app scaffold and package scripts are committed.
 
+## 📊 Live Stats
+
+<!--LIVE_STATS_START-->
+<!-- auto-generated — do not edit manually -->
+<!--LIVE_STATS_END-->
+
 ---
 
 Built by [Swayam Patel](https://github.com/Sp2736).
