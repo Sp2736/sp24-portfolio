@@ -1,10 +1,12 @@
 # SP24 Portfolio
 
+![SP24 concept animation: one architectural room changes from bedroom to classroom to gym as the timeline advances.](assets/readme/sp24-day.svg)
+
 **An interactive 3D portfolio told through a day in the life of Swayam Patel.**
 
 One fixed-view architectural miniature changes as you move through the day. The bedroom becomes a classroom, the classroom becomes a gym, and the room eventually becomes a late-night coding studio. The objects, lighting, and materials change with each chapter. A panel beside the model holds the actual work: project case studies, coding practice, reading notes, writing, music, and photography.
 
-[Professional portfolio](https://swayam-patel-v1.vercel.app/) · [GitHub](https://github.com/Sp2736)
+[Experience](#the-experience) · [Architecture](#architecture-at-a-glance) · [Roadmap](#roadmap) · [Professional portfolio](https://swayam-patel-v1.vercel.app/)
 
 > **Project status:** Design and planning. The repository currently contains documentation only. There is no runnable app, live demo, or installed stack yet.
 
@@ -57,17 +59,7 @@ The chapter list is planned, not a live schedule. Exact times and ordering can c
 
 *Target architecture, not a map of implemented files.*
 
-```mermaid
-flowchart LR
-    Nav["Room scroll / chapter controls"] --> State["Shared experience state"]
-    Config["Chapter configuration"] --> State
-    State --> Scene["Persistent 3D room"]
-    State --> Panel["Content panel"]
-    State --> Audio["Opt-in chapter audio"]
-    Content["Content registry"] --> Panel
-    Scene -->|Object selection| State
-    Panel -->|Linked entry selection| State
-```
+![Planned architecture: the timeline and chapter configuration feed shared state, which coordinates the model, content panel, and audio.](assets/readme/sp24-architecture.svg)
 
 - **Chapter configuration** defines each chapter's time marker, object layout, lighting, transition cues, and soundtrack reference.
 - **Shared experience state** coordinates the active chapter, transition progress, selected item, and audio preference. The scene and content panel read the same selection instead of tracking it independently.
