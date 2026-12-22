@@ -10,6 +10,8 @@ import {
 import { isBedroomChapterId } from "@/lib/experience/renderer/room/bedroom-profile";
 import { isClassroomChapterId } from "@/lib/experience/renderer/room/classroom-profile";
 import { isCommuteChapterId } from "@/lib/experience/renderer/room/commute-profile";
+import { isLaboratoryChapterId } from "@/lib/experience/renderer/room/laboratory-profile";
+import { isWorkspaceChapterId } from "@/lib/experience/renderer/room/workspace-profile";
 import {
   AnimatedRoomObjects,
   type ChapterTransitionIntent,
@@ -19,6 +21,8 @@ import {
 import { BedroomShell } from "./bedroom";
 import { ClassroomShell } from "./classroom";
 import { CommuteShell } from "./commute";
+import { LaboratoryShell } from "./laboratory";
+import { WorkspaceShell } from "./workspace";
 import { RoomFinishes } from "./room-finishes";
 import { RoomFoundation } from "./room-foundation";
 import { RoomLighting } from "./room-lighting";
@@ -34,6 +38,8 @@ function initialProfile(chapterId: string): RoomShellProfile {
   if (isBedroomChapterId(chapterId)) return "bedroom";
   if (isCommuteChapterId(chapterId)) return "commute";
   if (isClassroomChapterId(chapterId)) return "classroom";
+  if (isLaboratoryChapterId(chapterId)) return "laboratory";
+  if (isWorkspaceChapterId(chapterId)) return "workspace";
   return "standard";
 }
 
@@ -81,6 +87,22 @@ export function RoomShell({ lighting, intent }: RoomShellProps) {
         <>
           <RoomFoundation boxes={SHARED_PLINTH_ONLY} />
           <ClassroomShell
+            ambientActive={ambientState.active}
+            reducedMotion={ambientState.reducedMotion}
+          />
+        </>
+      ) : activeProfile === "laboratory" ? (
+        <>
+          <RoomFoundation boxes={SHARED_PLINTH_ONLY} />
+          <LaboratoryShell
+            ambientActive={ambientState.active}
+            reducedMotion={ambientState.reducedMotion}
+          />
+        </>
+      ) : activeProfile === "workspace" ? (
+        <>
+          <RoomFoundation boxes={SHARED_PLINTH_ONLY} />
+          <WorkspaceShell
             ambientActive={ambientState.active}
             reducedMotion={ambientState.reducedMotion}
           />

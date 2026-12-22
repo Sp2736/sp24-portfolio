@@ -56,6 +56,42 @@ export type {
   CommuteWindowBay,
 } from "./commute-profile";
 export {
+  buildLaboratoryPhysicalLayout,
+  findLaboratoryWallOverlaps,
+  isLaboratoryChapterId,
+  isLaboratoryRoomId,
+  LABORATORY_AC_POSITION,
+  LABORATORY_ENCLOSURE_POSITION,
+  LABORATORY_INTERIOR_ENVELOPE,
+  LABORATORY_NORMALIZED_HULL,
+  LABORATORY_NOTICEBOARD_POSITION,
+  LABORATORY_PALETTE,
+  LABORATORY_PROFILE_SPEC,
+  LABORATORY_WHITEBOARD_POSITION,
+  LABORATORY_WINDOW_BAYS,
+} from "./laboratory-profile";
+export type {
+  LaboratoryBoxSegment,
+  LaboratoryPhysicalLayout,
+  LaboratoryProfileSpec,
+  LaboratoryWindowBay,
+} from "./laboratory-profile";
+export {
+  buildWorkspacePhysicalLayout,
+  findWorkspaceWallOverlaps,
+  isWorkspaceChapterId,
+  isWorkspaceRoomId,
+  WORKSPACE_INTERIOR_ENVELOPE,
+  WORKSPACE_NORMALIZED_HULL,
+  WORKSPACE_PALETTE,
+  WORKSPACE_PROFILE_SPEC,
+} from "./workspace-profile";
+export type {
+  WorkspaceBoxSegment,
+  WorkspacePhysicalLayout,
+  WorkspaceProfileSpec,
+} from "./workspace-profile";
+export {
   COMMUTE_PROFILE_TIMING,
   interpolateDeckDimensions,
   PROFILE_DIMENSIONS,

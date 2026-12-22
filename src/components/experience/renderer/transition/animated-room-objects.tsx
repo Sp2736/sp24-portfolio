@@ -19,8 +19,16 @@ import {
 import {
   isClassroomChapterId,
 } from "@/lib/experience/renderer/room/classroom-profile";
+import {
+  isLaboratoryChapterId,
+} from "@/lib/experience/renderer/room/laboratory-profile";
+import {
+  isWorkspaceChapterId,
+} from "@/lib/experience/renderer/room/workspace-profile";
 import { isCommuteAmbientActive } from "@/lib/experience/renderer/assets/commute-ambient";
 import { isClassroomAmbientActive } from "@/lib/experience/renderer/assets/classroom-ambient";
+import { isLaboratoryAmbientActive } from "@/lib/experience/renderer/assets/laboratory-ambient";
+import { isWorkspaceAmbientActive } from "@/lib/experience/renderer/assets/workspace-ambient";
 import {
   createTransitionLifecycle,
   evaluateTrack,
@@ -40,7 +48,13 @@ export type ChapterTransitionIntent = Readonly<{
   direction: "forward" | "backward" | "none";
 }>;
 
-export type RoomShellProfile = "bedroom" | "commute" | "classroom" | "standard";
+export type RoomShellProfile =
+  | "bedroom"
+  | "commute"
+  | "classroom"
+  | "laboratory"
+  | "workspace"
+  | "standard";
 
 export type CommuteAmbientState = Readonly<{
   active: boolean;
@@ -110,6 +124,8 @@ function getProfileForChapter(chapterId: ChapterId): RoomShellProfile {
   if (isBedroomChapterId(chapterId)) return "bedroom";
   if (isCommuteChapterId(chapterId)) return "commute";
   if (isClassroomChapterId(chapterId)) return "classroom";
+  if (isLaboratoryChapterId(chapterId)) return "laboratory";
+  if (isWorkspaceChapterId(chapterId)) return "workspace";
   return "standard";
 }
 
@@ -117,8 +133,13 @@ function resolveForChapter(
   chapterId: ChapterId,
   fallbackEnvelope: BoundingBox3,
 ): readonly SceneObjectTarget[] {
-  // Commute and Classroom profiles own their populated multi-row assemblies directly.
-  if (isCommuteChapterId(chapterId) || isClassroomChapterId(chapterId)) {
+  // Commute, Classroom, Laboratory, and Workspace profiles own their custom assemblies directly.
+  if (
+    isCommuteChapterId(chapterId) ||
+    isClassroomChapterId(chapterId) ||
+    isLaboratoryChapterId(chapterId) ||
+    isWorkspaceChapterId(chapterId)
+  ) {
     return [];
   }
   const { envelope, validationOpts } = getEnvelopeForChapter(
@@ -171,6 +192,16 @@ export function AnimatedRoomObjects({
           reducedMotion,
         }) ||
         isClassroomAmbientActive({
+          profile: lastProfileRef.current,
+          documentVisible,
+          reducedMotion,
+        }) ||
+        isLaboratoryAmbientActive({
+          profile: lastProfileRef.current,
+          documentVisible,
+          reducedMotion,
+        }) ||
+        isWorkspaceAmbientActive({
           profile: lastProfileRef.current,
           documentVisible,
           reducedMotion,
