@@ -3,9 +3,11 @@ import { describe, it } from "node:test";
 import { experienceRegistry } from "../../src/data";
 import type { ChapterId } from "../../src/domain";
 import {
+  BEDROOM_INTERIOR_ENVELOPE,
   buildRoomPhysicalLayout,
+  isBedroomChapterId,
   PERMANENT_ROOM_SPEC,
-} from "../../src/lib/experience/renderer";
+} from "../../src/lib/experience/renderer/room";
 import {
   createTransitionLifecycle,
   resolveTransitionTargets,
@@ -21,8 +23,10 @@ function targets(chapterId: ChapterId) {
   return resolveTransitionTargets(
     experienceRegistry,
     chapterId,
-    LAYOUT.interiorEnvelope,
-    OPTS,
+    isBedroomChapterId(chapterId)
+      ? BEDROOM_INTERIOR_ENVELOPE
+      : LAYOUT.interiorEnvelope,
+    isBedroomChapterId(chapterId) ? {} : OPTS,
   ).targets;
 }
 

@@ -3,9 +3,11 @@ import { describe, it } from "node:test";
 import { experienceRegistry } from "../../src/data";
 import type { ChapterId } from "../../src/domain";
 import {
+  BEDROOM_INTERIOR_ENVELOPE,
   buildRoomPhysicalLayout,
+  isBedroomChapterId,
   PERMANENT_ROOM_SPEC,
-} from "../../src/lib/experience/renderer";
+} from "../../src/lib/experience/renderer/room";
 import {
   createInitialTransitionState,
   DEFAULT_TRANSITION_POLICY,
@@ -24,8 +26,10 @@ function targets(chapterId: ChapterId) {
   return resolveTransitionTargets(
     experienceRegistry,
     chapterId,
-    LAYOUT.interiorEnvelope,
-    OPTS,
+    isBedroomChapterId(chapterId)
+      ? BEDROOM_INTERIOR_ENVELOPE
+      : LAYOUT.interiorEnvelope,
+    isBedroomChapterId(chapterId) ? {} : OPTS,
   ).targets;
 }
 
@@ -90,7 +94,7 @@ describe("transition-interruption", () => {
     assert.equal(end.active, false);
     assert.deepEqual(
       end.state.entries.map((e) => e.key).sort(),
-      ["bed", "nightstand"],
+      ["bed", "bedroom-bench", "bedroom-left-storage", "bedroom-wardrobe", "nightstand"],
     );
     assert.deepEqual(end.entries.find((e) => e.key === "bed")?.pose.scale, [1, 1, 1]);
   });
@@ -106,7 +110,7 @@ describe("transition-interruption", () => {
 
     const mid = sampleTransition(s1, 160);
     const midX = mid.entries.find((e) => e.key === "whiteboard")?.pose.position[0] ?? 0;
-    assert.ok(Math.abs(midX - 0.1) < 1e-6);
+    assert.ok(Math.abs(midX - -1.2) < 1e-6);
 
     const rev = reconcileTransition(
       s1,
@@ -121,7 +125,7 @@ describe("transition-interruption", () => {
     assert.ok(Math.abs(wb.from.position[0] - midX) < 1e-9);
 
     const end = sampleTransition(rev, 1000);
-    assert.deepEqual(end.entries.find((e) => e.key === "whiteboard")?.pose.position, [0, 0.9, -1.2]);
+    assert.deepEqual(end.entries.find((e) => e.key === "whiteboard")?.pose.position, [-1.3, 0, -1.28]);
   });
 
   it("ignores stale and duplicate chapterRevision intents", () => {

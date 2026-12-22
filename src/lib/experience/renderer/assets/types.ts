@@ -24,6 +24,9 @@ export type NormalizedAssetDescriptor = Readonly<{
 export type PilotFallbackKey =
   | "bed"
   | "nightstand"
+  | "bedroom-wardrobe"
+  | "bedroom-bench"
+  | "bedroom-left-storage"
   | "classroom-desk"
   | "whiteboard"
   | "lab-workstation"

@@ -19,8 +19,11 @@ export const ROOMS: readonly Room[] = [
     title: "Bedroom",
     environment: { lighting: "morning", materialPreset: "warm-ivory" },
     placements: [
-      { objectId: "bed", transform: t(-0.8, 0, -0.4), enter: "fold", exit: "fold" },
-      { objectId: "nightstand", transform: t(0.6, 0, -0.8), enter: "rise", exit: "sink" },
+      { objectId: "bed", transform: t(-0.73, 0, -0.59), enter: "fold", exit: "fold" },
+      { objectId: "bedroom-wardrobe", transform: t(0.82, 0, -1.36), enter: "assemble", exit: "disassemble" },
+      { objectId: "nightstand", transform: t(1.47, 0, 0.42, -Math.PI / 2), enter: "rise", exit: "sink" },
+      { objectId: "bedroom-bench", transform: t(1.47, 0, -0.26, -Math.PI / 2), enter: "rise", exit: "sink" },
+      { objectId: "bedroom-left-storage", transform: t(-1.49, 0, 1.16, Math.PI / 2), enter: "rise", exit: "sink" },
     ],
   },
   {
@@ -37,8 +40,8 @@ export const ROOMS: readonly Room[] = [
     title: "Classroom",
     environment: { lighting: "day", materialPreset: "limestone" },
     placements: [
-      { objectId: "classroom-desk", transform: t(0, 0, 0.2), enter: "rise", exit: "sink" },
-      { objectId: "whiteboard", transform: t(0, 0.9, -1.2), enter: "slide", exit: "slide" },
+      { objectId: "classroom-desk", transform: t(0.3, 0, 0.35), enter: "rise", exit: "sink" },
+      { objectId: "whiteboard", transform: t(-1.3, 0, -1.28), enter: "slide", exit: "slide" },
     ],
   },
   {
@@ -46,8 +49,8 @@ export const ROOMS: readonly Room[] = [
     title: "Computer laboratory",
     environment: { lighting: "day", materialPreset: "steel-neutral" },
     placements: [
-      { objectId: "lab-workstation", transform: t(0, 0, -0.3), enter: "assemble", exit: "disassemble" },
-      { objectId: "whiteboard", transform: t(0.2, 0.9, -1.2), enter: "slide", exit: "slide" },
+      { objectId: "lab-workstation", transform: t(0.35, 0, -0.05), enter: "assemble", exit: "disassemble" },
+      { objectId: "whiteboard", transform: t(-1.1, 0, -1.28), enter: "slide", exit: "slide" },
     ],
   },
   {
@@ -73,8 +76,8 @@ export const ROOMS: readonly Room[] = [
     title: "Training room",
     environment: { lighting: "evening", materialPreset: "graphite-matte" },
     placements: [
-      { objectId: "training-bench", transform: t(-0.2, 0, 0), enter: "fold", exit: "fold" },
-      { objectId: "weights", transform: t(0.8, 0, -0.4), enter: "rise", exit: "sink" },
+      { objectId: "training-bench", transform: t(-0.4, 0, 0.15), enter: "fold", exit: "fold" },
+      { objectId: "weights", transform: t(0.85, 0, -0.38), enter: "rise", exit: "sink" },
     ],
   },
   {
@@ -107,8 +110,11 @@ export const ROOMS: readonly Room[] = [
     title: "Bedroom at night",
     environment: { lighting: "night", materialPreset: "quiet-night" },
     placements: [
-      { objectId: "bed", transform: t(-0.8, 0, -0.4), enter: "fold", exit: "fold" },
-      { objectId: "nightstand", transform: t(0.6, 0, -0.8), enter: "rise", exit: "sink" },
+      { objectId: "bed", transform: t(-0.73, 0, -0.59), enter: "fold", exit: "fold" },
+      { objectId: "bedroom-wardrobe", transform: t(0.82, 0, -1.36), enter: "assemble", exit: "disassemble" },
+      { objectId: "nightstand", transform: t(1.47, 0, 0.42, -Math.PI / 2), enter: "rise", exit: "sink" },
+      { objectId: "bedroom-bench", transform: t(1.47, 0, -0.26, -Math.PI / 2), enter: "rise", exit: "sink" },
+      { objectId: "bedroom-left-storage", transform: t(-1.49, 0, 1.16, Math.PI / 2), enter: "rise", exit: "sink" },
     ],
   },
 ];

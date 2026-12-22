@@ -2,9 +2,10 @@ import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import { experienceRegistry } from "../../src/data";
 import {
+  BEDROOM_INTERIOR_ENVELOPE,
   buildRoomPhysicalLayout,
   PERMANENT_ROOM_SPEC,
-} from "../../src/lib/experience/renderer";
+} from "../../src/lib/experience/renderer/room";
 import {
   createInitialTransitionState,
   resolveTransitionTargets,
@@ -21,12 +22,11 @@ describe("transition-targets", () => {
     const morning = resolveTransitionTargets(
       experienceRegistry,
       "morning",
-      LAYOUT.interiorEnvelope,
-      OPTS,
+      BEDROOM_INTERIOR_ENVELOPE,
     );
     assert.deepEqual(
       morning.targets.map((t) => t.key),
-      ["bed", "nightstand"],
+      ["bed", "bedroom-wardrobe", "nightstand", "bedroom-bench", "bedroom-left-storage"],
     );
     assert.equal(morning.diagnostics.length, 0);
 
@@ -69,12 +69,11 @@ describe("transition-targets", () => {
     const closing = resolveTransitionTargets(
       experienceRegistry,
       "closing",
-      LAYOUT.interiorEnvelope,
-      OPTS,
+      BEDROOM_INTERIOR_ENVELOPE,
     );
     assert.deepEqual(
       closing.targets.map((t) => t.key),
-      ["bed", "nightstand"],
+      ["bed", "bedroom-wardrobe", "nightstand", "bedroom-bench", "bedroom-left-storage"],
     );
     assert.equal(closing.diagnostics.length, 0);
   });
@@ -109,8 +108,8 @@ describe("transition-targets", () => {
     assert.ok(wbCollege);
     assert.ok(wbLab);
     assert.equal(wbCollege.key, wbLab.key);
-    assert.deepEqual(wbCollege.canonicalPose.position, [0, 0.9, -1.2]);
-    assert.deepEqual(wbLab.canonicalPose.position, [0.2, 0.9, -1.2]);
+    assert.deepEqual(wbCollege.canonicalPose.position, [-1.3, 0, -1.28]);
+    assert.deepEqual(wbLab.canonicalPose.position, [-1.1, 0, -1.28]);
   });
 
   it("skips duplicate objectIds, invalid transforms, and out-of-bounds placements deterministically", () => {
@@ -160,12 +159,11 @@ describe("transition-targets", () => {
     const morning = resolveTransitionTargets(
       experienceRegistry,
       "morning",
-      LAYOUT.interiorEnvelope,
-      OPTS,
+      BEDROOM_INTERIOR_ENVELOPE,
     );
     const init = createInitialTransitionState(morning.targets, "morning", 0, 100);
     assert.equal(init.active, false);
-    assert.equal(init.entries.length, 2);
+    assert.equal(init.entries.length, 5);
     for (const entry of init.entries) {
       assert.equal(entry.phase, "steady");
       assert.equal(entry.durationMs, 0);

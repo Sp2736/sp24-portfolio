@@ -9,7 +9,25 @@ export const SCENE_OBJECTS: readonly SceneObject[] = [
   },
   {
     id: "nightstand",
-    label: "Nightstand",
+    label: "Low storage chest",
+    category: "furniture",
+    representation: "procedural",
+  },
+  {
+    id: "bedroom-wardrobe",
+    label: "Wardrobe",
+    category: "furniture",
+    representation: "procedural",
+  },
+  {
+    id: "bedroom-bench",
+    label: "Bench with backpack",
+    category: "furniture",
+    representation: "procedural",
+  },
+  {
+    id: "bedroom-left-storage",
+    label: "Side storage cabinet",
     category: "furniture",
     representation: "procedural",
   },

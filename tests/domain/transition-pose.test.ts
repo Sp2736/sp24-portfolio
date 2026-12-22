@@ -84,7 +84,7 @@ describe("transition-pose", () => {
     assert.ok(wb);
 
     const movedSafe = {
-      position: [0.2, 0.9, -1.2] as const,
+      position: [-1.1, 0, -1.28] as const,
       rotation: [0, 0, 0] as const,
       scale: [1, 1, 1] as const,
       visible: true,
@@ -102,7 +102,7 @@ describe("transition-pose", () => {
     );
 
     const movedRotating = {
-      position: [0.2, 0.9, -1.2] as const,
+      position: [-1.1, 0, -1.28] as const,
       rotation: [0, Math.PI / 2, 0] as const,
       scale: [1, 1, 1] as const,
       visible: true,
@@ -120,7 +120,7 @@ describe("transition-pose", () => {
     );
 
     const movedOut = {
-      position: [4.0, 0.9, -1.2] as const,
+      position: [4.0, 0, -1.28] as const,
       rotation: [0, 0, 0] as const,
       scale: [1, 1, 1] as const,
       visible: true,
@@ -150,7 +150,7 @@ describe("transition-pose", () => {
 
     const from = wb.canonicalPose;
     const to = {
-      position: [0.5, 0.9, -1.2] as const,
+      position: [-0.8, 0, -1.28] as const,
       rotation: [0, Math.PI / 4, 0] as const,
       scale: [1, 1, 1] as const,
       visible: true,

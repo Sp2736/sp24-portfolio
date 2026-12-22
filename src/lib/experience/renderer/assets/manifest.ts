@@ -1,27 +1,38 @@
+import { getBedroomDescriptor } from "./bedroom-model-specs";
+import {
+  getProceduralModelMetrics,
+  PILOT_PROCEDURAL_SPECS,
+} from "./procedural-layout";
 import type {
   LocalModelCatalogEntry,
   NormalizedAssetDescriptor,
   PilotFallbackKey,
 } from "./types";
-import type { BoundingBox3 } from "../room/types";
 
-function centeredFloorBounds(w: number, h: number, d: number): BoundingBox3 {
+function descriptorFromProceduralSpec(
+  objectId: Exclude<
+    PilotFallbackKey,
+    "bed" | "nightstand" | "bedroom-wardrobe" | "bedroom-bench" | "bedroom-left-storage"
+  >,
+): NormalizedAssetDescriptor {
+  const spec = PILOT_PROCEDURAL_SPECS[objectId];
+  const metrics = getProceduralModelMetrics(objectId);
   return Object.freeze({
-    min: Object.freeze([-w / 2, 0, -d / 2]) as readonly [number, number, number],
-    max: Object.freeze([w / 2, h, d / 2]) as readonly [number, number, number],
-  });
-}
-
-function centeredWallBounds(w: number, h: number, d: number): BoundingBox3 {
-  return Object.freeze({
-    min: Object.freeze([-w / 2, -h / 2, 0]) as readonly [number, number, number],
-    max: Object.freeze([w / 2, h / 2, d]) as readonly [number, number, number],
+    objectId,
+    mount: spec.mount,
+    facing: spec.facing,
+    dimensions: metrics.dimensions,
+    normalizedBounds: metrics.bounds,
+    fallbackKey: objectId,
   });
 }
 
 export const PILOT_OBJECT_IDS: readonly PilotFallbackKey[] = Object.freeze([
   "bed",
   "nightstand",
+  "bedroom-wardrobe",
+  "bedroom-bench",
+  "bedroom-left-storage",
   "classroom-desk",
   "whiteboard",
   "lab-workstation",
@@ -32,62 +43,16 @@ export const PILOT_OBJECT_IDS: readonly PilotFallbackKey[] = Object.freeze([
 export const PILOT_OBJECT_DESCRIPTORS: Readonly<
   Record<PilotFallbackKey, NormalizedAssetDescriptor>
 > = Object.freeze({
-  bed: Object.freeze({
-    objectId: "bed",
-    mount: "floor",
-    facing: "+z",
-    dimensions: [0.95, 0.65, 2.0] as const,
-    normalizedBounds: centeredFloorBounds(0.95, 0.65, 2.0),
-    fallbackKey: "bed",
-  }),
-  nightstand: Object.freeze({
-    objectId: "nightstand",
-    mount: "floor",
-    facing: "+z",
-    dimensions: [0.46, 0.52, 0.42] as const,
-    normalizedBounds: centeredFloorBounds(0.46, 0.52, 0.42),
-    fallbackKey: "nightstand",
-  }),
-  "classroom-desk": Object.freeze({
-    objectId: "classroom-desk",
-    mount: "floor",
-    facing: "+z",
-    dimensions: [1.15, 0.75, 0.6] as const,
-    normalizedBounds: centeredFloorBounds(1.15, 0.75, 0.6),
-    fallbackKey: "classroom-desk",
-  }),
-  whiteboard: Object.freeze({
-    objectId: "whiteboard",
-    mount: "wall",
-    facing: "+z",
-    dimensions: [1.5, 0.95, 0.05] as const,
-    normalizedBounds: centeredWallBounds(1.5, 0.95, 0.05),
-    fallbackKey: "whiteboard",
-  }),
-  "lab-workstation": Object.freeze({
-    objectId: "lab-workstation",
-    mount: "floor",
-    facing: "+z",
-    dimensions: [1.3, 1.18, 0.68] as const,
-    normalizedBounds: centeredFloorBounds(1.3, 1.18, 0.68),
-    fallbackKey: "lab-workstation",
-  }),
-  "training-bench": Object.freeze({
-    objectId: "training-bench",
-    mount: "floor",
-    facing: "+z",
-    dimensions: [1.15, 0.46, 0.38] as const,
-    normalizedBounds: centeredFloorBounds(1.15, 0.46, 0.38),
-    fallbackKey: "training-bench",
-  }),
-  weights: Object.freeze({
-    objectId: "weights",
-    mount: "floor",
-    facing: "+z",
-    dimensions: [0.76, 0.16, 0.36] as const,
-    normalizedBounds: centeredFloorBounds(0.76, 0.16, 0.36),
-    fallbackKey: "weights",
-  }),
+  bed: getBedroomDescriptor("bed"),
+  nightstand: getBedroomDescriptor("nightstand"),
+  "bedroom-wardrobe": getBedroomDescriptor("bedroom-wardrobe"),
+  "bedroom-bench": getBedroomDescriptor("bedroom-bench"),
+  "bedroom-left-storage": getBedroomDescriptor("bedroom-left-storage"),
+  "classroom-desk": descriptorFromProceduralSpec("classroom-desk"),
+  whiteboard: descriptorFromProceduralSpec("whiteboard"),
+  "lab-workstation": descriptorFromProceduralSpec("lab-workstation"),
+  "training-bench": descriptorFromProceduralSpec("training-bench"),
+  weights: descriptorFromProceduralSpec("weights"),
 });
 
 /**

@@ -3,9 +3,11 @@ import { describe, it } from "node:test";
 import { experienceRegistry } from "../../src/data";
 import type { ChapterId } from "../../src/domain";
 import {
+  BEDROOM_INTERIOR_ENVELOPE,
   buildRoomPhysicalLayout,
+  isBedroomChapterId,
   PERMANENT_ROOM_SPEC,
-} from "../../src/lib/experience/renderer";
+} from "../../src/lib/experience/renderer/room";
 import {
   DEFAULT_TRANSITION_POLICY,
   reconcileTransition,
@@ -24,8 +26,10 @@ function targets(chapterId: ChapterId) {
   return resolveTransitionTargets(
     experienceRegistry,
     chapterId,
-    LAYOUT.interiorEnvelope,
-    OPTS,
+    isBedroomChapterId(chapterId)
+      ? BEDROOM_INTERIOR_ENVELOPE
+      : LAYOUT.interiorEnvelope,
+    isBedroomChapterId(chapterId) ? {} : OPTS,
   ).targets;
 }
 
@@ -54,7 +58,10 @@ describe("transition-plan", () => {
 
     // At t=180ms: bed done & removed, desk starts entering visibly
     const swap = sampleTransition(midExit.state, 180);
-    assert.deepEqual([...swap.completedExitKeys].sort(), ["bed", "nightstand"]);
+    assert.deepEqual(
+      [...swap.completedExitKeys].sort(),
+      ["bed", "bedroom-bench", "bedroom-left-storage", "bedroom-wardrobe", "nightstand"],
+    );
     assert.equal(swap.entries.find((e) => e.key === "classroom-desk")?.pose.visible, true);
 
     // At t=440ms: fully settled at exact canonical poses
@@ -65,7 +72,7 @@ describe("transition-plan", () => {
       ["classroom-desk", "whiteboard"],
     );
     const wb = settled.entries.find((e) => e.key === "whiteboard");
-    assert.deepEqual(wb?.pose.position, [0, 0.9, -1.2]);
+    assert.deepEqual(wb?.pose.position, [-1.3, 0, -1.28]);
     assert.deepEqual(wb?.pose.scale, [1, 1, 1]);
   });
 
@@ -85,14 +92,14 @@ describe("transition-plan", () => {
     const mid = sampleTransition(plan, 160);
     const wbMid = mid.entries.find((e) => e.key === "whiteboard");
     assert.ok(wbMid);
-    assert.ok(Math.abs(wbMid.pose.position[0] - 0.1) < 1e-6);
+    assert.ok(Math.abs(wbMid.pose.position[0] - -1.2) < 1e-6);
     assert.equal(wbMid.pose.visible, true);
 
     const end = sampleTransition(mid.state, 500);
     assert.equal(end.active, false);
     assert.deepEqual(
       end.entries.find((e) => e.key === "whiteboard")?.pose.position,
-      [0.2, 0.9, -1.2],
+      [-1.1, 0, -1.28],
     );
   });
 
