@@ -1,15 +1,24 @@
 "use client";
 
+import { useCallback, useState } from "react";
 import type { LightingPreset } from "@/domain";
 import {
   buildRoomPhysicalLayout,
   PERMANENT_ROOM_SPEC,
   resolveRoomLightingPreset,
 } from "@/lib/experience/renderer";
+import { isBedroomChapterId } from "@/lib/experience/renderer/room/bedroom-profile";
+import { isClassroomChapterId } from "@/lib/experience/renderer/room/classroom-profile";
+import { isCommuteChapterId } from "@/lib/experience/renderer/room/commute-profile";
 import {
   AnimatedRoomObjects,
   type ChapterTransitionIntent,
+  type CommuteAmbientState,
+  type RoomShellProfile,
 } from "../transition";
+import { BedroomShell } from "./bedroom";
+import { ClassroomShell } from "./classroom";
+import { CommuteShell } from "./commute";
 import { RoomFinishes } from "./room-finishes";
 import { RoomFoundation } from "./room-foundation";
 import { RoomLighting } from "./room-lighting";
@@ -17,6 +26,16 @@ import { RoomWalls } from "./room-walls";
 import { RoomWindow } from "./room-window";
 
 const PERMANENT_ROOM_LAYOUT = buildRoomPhysicalLayout(PERMANENT_ROOM_SPEC);
+const SHARED_PLINTH_ONLY = PERMANENT_ROOM_LAYOUT.foundation.filter(
+  (b) => b.id === "plinth-base",
+);
+
+function initialProfile(chapterId: string): RoomShellProfile {
+  if (isBedroomChapterId(chapterId)) return "bedroom";
+  if (isCommuteChapterId(chapterId)) return "commute";
+  if (isClassroomChapterId(chapterId)) return "classroom";
+  return "standard";
+}
 
 export type RoomShellProps = {
   lighting: LightingPreset;
@@ -25,23 +44,67 @@ export type RoomShellProps = {
 
 export function RoomShell({ lighting, intent }: RoomShellProps) {
   const lightingConfig = resolveRoomLightingPreset(lighting);
+  const [activeProfile, setActiveProfile] = useState<RoomShellProfile>(() =>
+    initialProfile(intent.chapterId),
+  );
+  const [ambientState, setAmbientState] = useState<CommuteAmbientState>({
+    active: false,
+    reducedMotion: false,
+  });
+
+  const handleProfileChange = useCallback((nextProfile: RoomShellProfile) => {
+    setActiveProfile(nextProfile);
+  }, []);
+
+  const handleAmbientChange = useCallback((next: CommuteAmbientState) => {
+    setAmbientState(next);
+  }, []);
 
   return (
     <group name="room-shell">
       <RoomLighting config={lightingConfig} />
-      <RoomFoundation boxes={PERMANENT_ROOM_LAYOUT.foundation} />
-      <RoomWalls boxes={PERMANENT_ROOM_LAYOUT.walls} />
-      <RoomWindow
-        frameBoxes={PERMANENT_ROOM_LAYOUT.windowFrame}
-        glazing={PERMANENT_ROOM_LAYOUT.glazing}
-        glazingColor={lightingConfig.glazingColor}
-      />
-      <RoomFinishes boxes={PERMANENT_ROOM_LAYOUT.finishes} />
+
+      {activeProfile === "bedroom" ? (
+        <>
+          <RoomFoundation boxes={SHARED_PLINTH_ONLY} />
+          <BedroomShell qaView="primary" />
+        </>
+      ) : activeProfile === "commute" ? (
+        <>
+          <RoomFoundation boxes={SHARED_PLINTH_ONLY} />
+          <CommuteShell
+            ambientActive={ambientState.active}
+            reducedMotion={ambientState.reducedMotion}
+          />
+        </>
+      ) : activeProfile === "classroom" ? (
+        <>
+          <RoomFoundation boxes={SHARED_PLINTH_ONLY} />
+          <ClassroomShell
+            ambientActive={ambientState.active}
+            reducedMotion={ambientState.reducedMotion}
+          />
+        </>
+      ) : (
+        <>
+          <RoomFoundation boxes={PERMANENT_ROOM_LAYOUT.foundation} />
+          <RoomWalls boxes={PERMANENT_ROOM_LAYOUT.walls} />
+          <RoomWindow
+            frameBoxes={PERMANENT_ROOM_LAYOUT.windowFrame}
+            glazing={PERMANENT_ROOM_LAYOUT.glazing}
+            glazingColor={lightingConfig.glazingColor}
+          />
+          <RoomFinishes boxes={PERMANENT_ROOM_LAYOUT.finishes} />
+        </>
+      )}
+
       {/* Stable parenting boundary for animated lifecycle objects */}
       <group name="room-dynamic-objects">
         <AnimatedRoomObjects
           intent={intent}
           interiorEnvelope={PERMANENT_ROOM_LAYOUT.interiorEnvelope}
+          onProfileChange={handleProfileChange}
+          onAmbientChange={handleAmbientChange}
         />
       </group>
     </group>

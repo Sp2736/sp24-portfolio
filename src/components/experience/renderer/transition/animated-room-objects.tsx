@@ -10,6 +10,18 @@ import {
   type BoundingBox3,
 } from "@/lib/experience/renderer";
 import {
+  BEDROOM_INTERIOR_ENVELOPE,
+  isBedroomChapterId,
+} from "@/lib/experience/renderer/room/bedroom-profile";
+import {
+  isCommuteChapterId,
+} from "@/lib/experience/renderer/room/commute-profile";
+import {
+  isClassroomChapterId,
+} from "@/lib/experience/renderer/room/classroom-profile";
+import { isCommuteAmbientActive } from "@/lib/experience/renderer/assets/commute-ambient";
+import { isClassroomAmbientActive } from "@/lib/experience/renderer/assets/classroom-ambient";
+import {
   createTransitionLifecycle,
   evaluateTrack,
   isDescriptorCompatible,
@@ -28,9 +40,18 @@ export type ChapterTransitionIntent = Readonly<{
   direction: "forward" | "backward" | "none";
 }>;
 
+export type RoomShellProfile = "bedroom" | "commute" | "classroom" | "standard";
+
+export type CommuteAmbientState = Readonly<{
+  active: boolean;
+  reducedMotion: boolean;
+}>;
+
 export type AnimatedRoomObjectsProps = {
   intent: ChapterTransitionIntent;
   interiorEnvelope: BoundingBox3;
+  onProfileChange?: (profile: RoomShellProfile) => void;
+  onAmbientChange?: (ambient: CommuteAmbientState) => void;
 };
 
 type MembershipItem = Readonly<{
@@ -69,15 +90,46 @@ function membershipChanged(
   return false;
 }
 
+function getEnvelopeForChapter(
+  chapterId: ChapterId,
+  fallbackEnvelope: BoundingBox3,
+): { envelope: BoundingBox3; validationOpts: typeof ROOM_VALIDATION_OPTIONS | Record<string, never> } {
+  if (isBedroomChapterId(chapterId)) {
+    return {
+      envelope: BEDROOM_INTERIOR_ENVELOPE,
+      validationOpts: {},
+    };
+  }
+  return {
+    envelope: fallbackEnvelope,
+    validationOpts: ROOM_VALIDATION_OPTIONS,
+  };
+}
+
+function getProfileForChapter(chapterId: ChapterId): RoomShellProfile {
+  if (isBedroomChapterId(chapterId)) return "bedroom";
+  if (isCommuteChapterId(chapterId)) return "commute";
+  if (isClassroomChapterId(chapterId)) return "classroom";
+  return "standard";
+}
+
 function resolveForChapter(
   chapterId: ChapterId,
-  interiorEnvelope: BoundingBox3,
+  fallbackEnvelope: BoundingBox3,
 ): readonly SceneObjectTarget[] {
+  // Commute and Classroom profiles own their populated multi-row assemblies directly.
+  if (isCommuteChapterId(chapterId) || isClassroomChapterId(chapterId)) {
+    return [];
+  }
+  const { envelope, validationOpts } = getEnvelopeForChapter(
+    chapterId,
+    fallbackEnvelope,
+  );
   return resolveTransitionTargets(
     experienceRegistry,
     chapterId,
-    interiorEnvelope,
-    ROOM_VALIDATION_OPTIONS,
+    envelope,
+    validationOpts,
   ).targets;
 }
 
@@ -93,11 +145,66 @@ function getMonotonicNowMs(): number {
 export function AnimatedRoomObjects({
   intent,
   interiorEnvelope,
+  onProfileChange,
+  onAmbientChange,
 }: AnimatedRoomObjectsProps) {
   const invalidate = useThree((state) => state.invalidate);
   const lifecycleRef = useRef<TransitionLifecycle | null>(null);
   const groupsRef = useRef<Map<ObjectKey, THREE.Group>>(new Map());
   const wasActiveRef = useRef(false);
+  const lastProfileRef = useRef<RoomShellProfile>(
+    getProfileForChapter(intent.chapterId),
+  );
+  const lastAmbientRef = useRef<CommuteAmbientState>({
+    active: false,
+    reducedMotion: false,
+  });
+
+  const syncAmbient = useCallback(
+    (lifecycle: TransitionLifecycle) => {
+      const reducedMotion = lifecycle.getPolicy().reducedMotion;
+      const documentVisible = !lifecycle.isHidden();
+      const active =
+        isCommuteAmbientActive({
+          profile: lastProfileRef.current,
+          documentVisible,
+          reducedMotion,
+        }) ||
+        isClassroomAmbientActive({
+          profile: lastProfileRef.current,
+          documentVisible,
+          reducedMotion,
+        });
+      if (
+        lastAmbientRef.current.active !== active ||
+        lastAmbientRef.current.reducedMotion !== reducedMotion
+      ) {
+        lastAmbientRef.current = { active, reducedMotion };
+        onAmbientChange?.(lastAmbientRef.current);
+      }
+      if (active) {
+        invalidate();
+      }
+    },
+    [invalidate, onAmbientChange],
+  );
+
+  const notifyProfileIfReady = useCallback(
+    (state: TransitionState) => {
+      const desiredProfile = getProfileForChapter(state.desiredChapterId);
+      const hasExiting = state.entries.some((e) => e.phase === "exiting");
+      // Switch room profile only once outgoing furniture finishes exiting
+      // (or immediately when no exits are active / reduced motion settled).
+      if (!hasExiting && lastProfileRef.current !== desiredProfile) {
+        lastProfileRef.current = desiredProfile;
+        onProfileChange?.(desiredProfile);
+      }
+      if (lifecycleRef.current) {
+        syncAmbient(lifecycleRef.current);
+      }
+    },
+    [onProfileChange, syncAmbient],
+  );
 
   const [membership, setMembership] = useState<readonly MembershipItem[]>(() => {
     const initialTargets = resolveForChapter(intent.chapterId, interiorEnvelope);
@@ -181,6 +288,7 @@ export function AnimatedRoomObjects({
       wasActiveRef.current = lifecycle.isActive();
       applySampledPoses(lifecycle, nowMs);
       syncMembership(lifecycle.getState());
+      syncAmbient(lifecycle);
       invalidate();
       return;
     }
@@ -198,6 +306,7 @@ export function AnimatedRoomObjects({
     wasActiveRef.current = lifecycle.isActive();
     applySampledPoses(lifecycle, nextState.lastSampledMs);
     syncMembership(nextState);
+    notifyProfileIfReady(nextState);
     invalidate();
   }, [
     applySampledPoses,
@@ -206,7 +315,9 @@ export function AnimatedRoomObjects({
     intent.direction,
     interiorEnvelope,
     invalidate,
+    notifyProfileIfReady,
     syncMembership,
+    syncAmbient,
   ]);
 
   // Dynamic prefers-reduced-motion & document visibility handling (client-only).
@@ -226,6 +337,7 @@ export function AnimatedRoomObjects({
       wasActiveRef.current = lifecycle.isActive();
       applySampledPoses(lifecycle, nextState.lastSampledMs);
       syncMembership(nextState);
+      notifyProfileIfReady(nextState);
       invalidate();
     };
 
@@ -238,6 +350,7 @@ export function AnimatedRoomObjects({
       wasActiveRef.current = lifecycle.isActive();
       applySampledPoses(lifecycle, nextState.lastSampledMs);
       syncMembership(nextState);
+      notifyProfileIfReady(nextState);
       if (!isHidden) {
         invalidate();
       }
@@ -250,7 +363,7 @@ export function AnimatedRoomObjects({
       mediaQuery?.removeEventListener("change", handleMotionChange);
       document.removeEventListener("visibilitychange", handleVisibilityChange);
     };
-  }, [applySampledPoses, invalidate, syncMembership]);
+  }, [applySampledPoses, invalidate, notifyProfileIfReady, syncMembership]);
 
   // Clear local attempt refs on unmount (Strict Mode & renderer retry safe).
   useEffect(() => {
@@ -262,11 +375,17 @@ export function AnimatedRoomObjects({
     };
   }, []);
 
-  // Single demand-mode frame driver: zero invalidation when idle.
+  // Single demand-mode frame driver: invalidates while transition OR commute ambient is active.
   useFrame(() => {
     const lifecycle = lifecycleRef.current;
     if (!lifecycle) return;
-    if (!lifecycle.isActive() && !wasActiveRef.current) return;
+    const ambientOn = lastAmbientRef.current.active;
+    if (!lifecycle.isActive() && !wasActiveRef.current) {
+      if (ambientOn) {
+        invalidate();
+      }
+      return;
+    }
 
     const sampled = lifecycle.sample(getMonotonicNowMs());
     for (const entry of sampled.entries) {
@@ -277,10 +396,15 @@ export function AnimatedRoomObjects({
 
     if (sampled.active) {
       wasActiveRef.current = true;
+      notifyProfileIfReady(sampled.state);
       invalidate();
     } else {
       wasActiveRef.current = false;
       syncMembership(sampled.state);
+      notifyProfileIfReady(sampled.state);
+      if (lastAmbientRef.current.active) {
+        invalidate();
+      }
     }
   });
 
