@@ -7,6 +7,7 @@ import type { LightingPreset } from "@/domain";
 import { getChapterById, getRoomById } from "@/lib/experience";
 import type { TimeController } from "@/lib/experience/controller";
 import {
+  resolveRoomLightingPreset,
   ROOM_CAMERA_SPEC,
   type RenderQuality,
 } from "@/lib/experience/renderer";
@@ -51,6 +52,7 @@ export function SceneCanvas({
   const [lighting, setLighting] = useState<LightingPreset>(() =>
     resolveInitialLighting(controller.getSnapshot().chapterId),
   );
+  const backgroundHex = resolveRoomLightingPreset(lighting).background;
 
   const handleChapterChange = useCallback(
     (nextIntent: ChapterTransitionIntent, nextLighting: LightingPreset) => {
@@ -82,6 +84,7 @@ export function SceneCanvas({
           onReady(attempt);
         }}
       >
+        <color attach="background" args={[backgroundHex]} />
         <RoomCamera />
         <RendererLifecycle attempt={attempt} onContextLost={onContextLost} />
         <SceneControllerBridge

@@ -9,7 +9,6 @@ export type RoomLightingProps = {
 export function RoomLighting({ config }: RoomLightingProps) {
   return (
     <group name="room-lighting">
-      <color attach="background" args={[config.background]} />
       <ambientLight
         color={config.ambientColor}
         intensity={config.ambientIntensity}
