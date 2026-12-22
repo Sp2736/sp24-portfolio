@@ -2,14 +2,28 @@
 
 import { useCallback, useState } from "react";
 import { Canvas } from "@react-three/fiber";
+import { experienceRegistry } from "@/data";
 import type { LightingPreset } from "@/domain";
+import { getChapterById, getRoomById } from "@/lib/experience";
 import type { TimeController } from "@/lib/experience/controller";
-import type { RenderQuality } from "@/lib/experience/renderer";
-import { CalibrationScene } from "./calibration-scene";
+import {
+  ROOM_CAMERA_SPEC,
+  type RenderQuality,
+} from "@/lib/experience/renderer";
+import { AssetProvider } from "./assets";
 import { RendererLifecycle } from "./renderer-lifecycle";
+import { RoomShell } from "./room";
 import { RoomCamera } from "./room-camera";
 import { SceneControllerBridge } from "./scene-controller-bridge";
+import type { ChapterTransitionIntent } from "./transition";
 import styles from "./renderer.module.css";
+
+function resolveInitialLighting(chapterId: string): LightingPreset {
+  const chapter = getChapterById(experienceRegistry, chapterId);
+  if (!chapter) return "morning";
+  const room = getRoomById(experienceRegistry, chapter.roomId);
+  return room?.environment.lighting ?? "morning";
+}
 
 export type SceneCanvasProps = {
   controller: TimeController;
@@ -26,11 +40,25 @@ export function SceneCanvas({
   onReady,
   onContextLost,
 }: SceneCanvasProps) {
-  const [lighting, setLighting] = useState<LightingPreset>("morning");
+  const [intent, setIntent] = useState<ChapterTransitionIntent>(() => {
+    const snap = controller.getSnapshot();
+    return {
+      chapterId: snap.chapterId,
+      chapterRevision: snap.chapterRevision,
+      direction: snap.chapterChange?.direction ?? "none",
+    };
+  });
+  const [lighting, setLighting] = useState<LightingPreset>(() =>
+    resolveInitialLighting(controller.getSnapshot().chapterId),
+  );
 
-  const handleLightingChange = useCallback((nextLighting: LightingPreset) => {
-    setLighting(nextLighting);
-  }, []);
+  const handleChapterChange = useCallback(
+    (nextIntent: ChapterTransitionIntent, nextLighting: LightingPreset) => {
+      setIntent(nextIntent);
+      setLighting(nextLighting);
+    },
+    [],
+  );
 
   return (
     <div className={styles.canvasLayer} aria-hidden="true">
@@ -44,9 +72,9 @@ export function SceneCanvas({
           powerPreference: "default",
         }}
         camera={{
-          position: [8, 8, 8],
+          position: [...ROOM_CAMERA_SPEC.position],
           near: 0.1,
-          far: 60,
+          far: 80,
           zoom: 1,
         }}
         onCreated={({ invalidate }) => {
@@ -58,9 +86,11 @@ export function SceneCanvas({
         <RendererLifecycle attempt={attempt} onContextLost={onContextLost} />
         <SceneControllerBridge
           controller={controller}
-          onLightingChange={handleLightingChange}
+          onChapterChange={handleChapterChange}
         />
-        <CalibrationScene lighting={lighting} />
+        <AssetProvider>
+          <RoomShell lighting={lighting} intent={intent} />
+        </AssetProvider>
       </Canvas>
     </div>
   );

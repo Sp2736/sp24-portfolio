@@ -6,10 +6,14 @@ import { experienceRegistry } from "@/data";
 import type { LightingPreset } from "@/domain";
 import { getChapterById, getRoomById } from "@/lib/experience";
 import type { TimeController } from "@/lib/experience/controller";
+import type { ChapterTransitionIntent } from "./transition";
 
 export type SceneControllerBridgeProps = {
   controller: TimeController;
-  onLightingChange: (lighting: LightingPreset) => void;
+  onChapterChange: (
+    intent: ChapterTransitionIntent,
+    lighting: LightingPreset,
+  ) => void;
 };
 
 function resolveLightingForChapter(chapterId: string): LightingPreset {
@@ -21,7 +25,7 @@ function resolveLightingForChapter(chapterId: string): LightingPreset {
 
 export function SceneControllerBridge({
   controller,
-  onLightingChange,
+  onChapterChange,
 }: SceneControllerBridgeProps) {
   const invalidate = useThree((state) => state.invalidate);
   const lastChapterRevisionRef = useRef<number | null>(null);
@@ -36,8 +40,14 @@ export function SceneControllerBridge({
         return;
       }
       lastChapterRevisionRef.current = snapshot.chapterRevision;
+
       const lighting = resolveLightingForChapter(snapshot.chapterId);
-      onLightingChange(lighting);
+      const intent: ChapterTransitionIntent = {
+        chapterId: snapshot.chapterId,
+        chapterRevision: snapshot.chapterRevision,
+        direction: snapshot.chapterChange?.direction ?? "none",
+      };
+      onChapterChange(intent, lighting);
       invalidate();
     };
 
@@ -50,7 +60,7 @@ export function SceneControllerBridge({
     return () => {
       unsubscribe();
     };
-  }, [controller, invalidate, onLightingChange]);
+  }, [controller, invalidate, onChapterChange]);
 
   return null;
 }
