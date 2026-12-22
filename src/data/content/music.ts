@@ -7,6 +7,6 @@ export const MUSIC_CONTENT: readonly ContentEntry[] = [
     title: "Listening Collections",
     availability: "pending",
     summary:
-      "Curated playlist links and listening notes will be added once owner-supplied.",
+      "Vadodara → CHARUSAT (~72 km · ~1h 34m reference journey, not live travel time). Passenger cabin ambiance with reading, music, rest, and conversation; curated playlist links will be added once owner-supplied.",
   },
 ];
