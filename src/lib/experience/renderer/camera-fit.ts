@@ -1,4 +1,7 @@
 import type { FitInput, FitResult } from "./types";
+import { computeProjectedRoomBounds } from "./room/room-bounds";
+import { ROOM_CAMERA_SPEC } from "./room/room-spec";
+import type { BoundingBox3 } from "./room/types";
 
 export const CALIBRATION_CAMERA_SPEC = Object.freeze({
   position: [8, 8, 8] as const,
@@ -52,5 +55,45 @@ export function resolveOrthographicFit(input: FitInput): FitResult | null {
     viewWidth,
     viewHeight,
     aspect,
+  });
+}
+
+export type RoomCameraFitResult = FitResult &
+  Readonly<{
+    near: number;
+    far: number;
+  }>;
+
+export function resolveRoomCameraFit(
+  bounds: BoundingBox3,
+  viewportWidth: number,
+  viewportHeight: number,
+): RoomCameraFitResult | null {
+  const projected = computeProjectedRoomBounds(
+    bounds,
+    ROOM_CAMERA_SPEC.position,
+    ROOM_CAMERA_SPEC.target,
+  );
+  if (!projected) return null;
+
+  const fit = resolveOrthographicFit({
+    projectedWidth: projected.projectedWidth,
+    projectedHeight: projected.projectedHeight,
+    viewportWidth,
+    viewportHeight,
+    paddingFactor: ROOM_CAMERA_SPEC.paddingFactor,
+  });
+  if (!fit) return null;
+
+  const near = Math.max(0.1, projected.minDepth - ROOM_CAMERA_SPEC.nearMargin);
+  const far = Math.max(
+    near + 1,
+    projected.maxDepth + ROOM_CAMERA_SPEC.farMargin,
+  );
+
+  return Object.freeze({
+    ...fit,
+    near,
+    far,
   });
 }
