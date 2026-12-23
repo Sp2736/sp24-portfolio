@@ -93,6 +93,16 @@ export function CommuteShell({
 }: CommuteShellProps) {
   return (
     <group name="commute-c01-shell">
+      {/* Scoped warm golden-hour cabin fill so seats, headrests & figures pop crisply */}
+      <hemisphereLight args={["#FFF6E2", "#B0A698", 0.78]} />
+      <pointLight
+        position={[0, 2.2, 0.25]}
+        intensity={11}
+        distance={14}
+        decay={1.4}
+        color="#FFE8BE"
+      />
+
       {/* Coach grey aisle deck flush at Y = 0 */}
       {COMMUTE_LAYOUT.deckBoxes.map((b) => (
         <CoachSegment
