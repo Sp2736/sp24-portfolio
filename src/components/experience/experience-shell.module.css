@@ -92,6 +92,173 @@
   text-underline-offset: 3px;
 }
 
+.memoriesNavButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 36px;
+  padding: 0 var(--space-3);
+  border-radius: var(--radius-control);
+  border: 1px solid var(--color-control-border);
+  background-color: var(--color-surface-raised);
+  color: var(--color-ink);
+  font-size: var(--text-small);
+  font-weight: 500;
+  box-shadow: var(--shadow-raised);
+  cursor: pointer;
+  transition:
+    background-color var(--duration-control) var(--ease-architectural),
+    border-color var(--duration-control) var(--ease-architectural),
+    box-shadow var(--duration-feedback) var(--ease-architectural);
+}
+
+.memoriesNavButton:hover {
+  border-color: var(--color-ink);
+}
+
+.memoriesNavButtonActive {
+  background-color: var(--color-surface);
+  border-color: var(--color-ink);
+  box-shadow: var(--shadow-recessed);
+}
+
+.workspace[hidden] {
+  display: none;
+}
+
+.memoriesViewport {
+  grid-row: 2 / span 2;
+  min-width: 0;
+  min-height: 0;
+  overflow-y: auto;
+  padding: var(--space-6) var(--space-page-gutter);
+  background-color: var(--color-canvas);
+}
+
+.memoriesInner {
+  max-width: 1120px;
+  margin: 0 auto;
+}
+
+.memoriesHeader {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space-4);
+  margin-bottom: var(--space-6);
+  padding-bottom: var(--space-4);
+  border-bottom: 1px solid var(--color-structure);
+}
+
+.memoriesEyebrow {
+  margin: 0 0 var(--space-1) 0;
+  font-family: var(--font-mono);
+  font-size: var(--text-annotation);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-ink-muted);
+}
+
+.memoriesTitle {
+  margin: 0;
+  font-size: var(--text-h2);
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+}
+
+.memoriesIntro {
+  margin: var(--space-2) 0 0 0;
+  max-width: 60ch;
+  font-size: var(--text-small);
+  line-height: 1.55;
+  color: var(--color-ink-muted);
+}
+
+.memoriesGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-5);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.memoryCard {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid var(--color-structure);
+  border-radius: var(--radius-card);
+  background-color: var(--color-surface-raised);
+  box-shadow: var(--shadow-raised);
+}
+
+.memoryMediaSlot {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 16 / 10;
+  width: 100%;
+  border-bottom: 1px solid var(--color-structure);
+  background-color: var(--color-surface);
+}
+
+.memoryMediaPlaceholder {
+  font-family: var(--font-mono);
+  font-size: var(--text-annotation);
+  color: var(--color-ink-muted);
+}
+
+.memoryImage {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.memoryBody {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  padding: var(--space-4);
+}
+
+.memoryRegion {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--color-ink-muted);
+}
+
+.memoryTitle {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 500;
+  color: var(--color-ink);
+}
+
+.memoryCaption {
+  margin: var(--space-1) 0 0 0;
+  font-size: var(--text-small);
+  line-height: 1.5;
+  color: var(--color-ink-muted);
+}
+
+@media (min-width: 640px) {
+  .memoriesGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1024px) {
+  .memoriesGrid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
 .workspace {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
@@ -417,19 +584,23 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .chapterButton {
+  .chapterButton,
+  .memoriesNavButton {
     transition: none;
   }
 }
 
 @media (forced-colors: active) {
   .chapterButton,
-  .chapterButtonActive {
+  .chapterButtonActive,
+  .memoriesNavButton,
+  .memoriesNavButtonActive {
     border: 1px solid ButtonText;
     box-shadow: none;
   }
 
-  .chapterButtonActive {
+  .chapterButtonActive,
+  .memoriesNavButtonActive {
     outline: 2px solid Highlight;
     outline-offset: -3px;
   }

@@ -6,6 +6,8 @@ export type ExperienceHeaderProps = {
   descriptor: string;
   chapterTitle: string;
   formattedTime: string;
+  isMemoriesOpen: boolean;
+  onToggleMemories: () => void;
   portfolioLink?: ExternalLink;
 };
 
@@ -14,6 +16,8 @@ export function ExperienceHeader({
   descriptor,
   chapterTitle,
   formattedTime,
+  isMemoriesOpen,
+  onToggleMemories,
   portfolioLink,
 }: ExperienceHeaderProps) {
   return (
@@ -25,14 +29,24 @@ export function ExperienceHeader({
 
       <div className={styles.headerMeta}>
         <span className={styles.headerClock}>
-          {formattedTime} — {chapterTitle}
+          {isMemoriesOpen ? "Memories" : `${formattedTime} — ${chapterTitle}`}
         </span>
         <span className={styles.srOnly} aria-live="polite">
-          {chapterTitle}
+          {isMemoriesOpen ? "Memories" : chapterTitle}
         </span>
         <span className={styles.soundStatus}>
           Soundtrack not yet available
         </span>
+        <button
+          type="button"
+          aria-pressed={isMemoriesOpen}
+          onClick={onToggleMemories}
+          className={`${styles.memoriesNavButton} ${
+            isMemoriesOpen ? styles.memoriesNavButtonActive : ""
+          }`}
+        >
+          Memories
+        </button>
         {portfolioLink ? (
           <a
             href={portfolioLink.href}

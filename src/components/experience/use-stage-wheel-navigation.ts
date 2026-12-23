@@ -82,11 +82,17 @@ export function useStageWheelNavigation({
 
       const snapshot = controller.getSnapshot();
       const intendedDirection = normY > 0 ? "next" : "previous";
-      const canMove = Boolean(
-        getAdjacentChapter(registry, snapshot.chapterId, intendedDirection),
+      let target = getAdjacentChapter(
+        registry,
+        snapshot.chapterId,
+        intendedDirection,
       );
+      // Skip Memories on stage wheel because Memories lives outside the daily routine.
+      if (target?.id === "memories") {
+        target = getAdjacentChapter(registry, target.id, intendedDirection);
+      }
 
-      if (!canMove) {
+      if (!target) {
         return;
       }
 
@@ -102,10 +108,8 @@ export function useStageWheelNavigation({
         pageHeight: element.clientHeight || 600,
       });
 
-      if (triggered === "next") {
-        controller.next("wheel");
-      } else if (triggered === "previous") {
-        controller.previous("wheel");
+      if (triggered === "next" || triggered === "previous") {
+        controller.selectChapter(target.id, "wheel");
       }
     };
 
