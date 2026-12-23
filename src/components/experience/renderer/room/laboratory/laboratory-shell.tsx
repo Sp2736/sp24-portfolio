@@ -233,6 +233,16 @@ export function LaboratoryShell({
 
   return (
     <group name="laboratory-c03-normalized" scale={[s, s, s]}>
+      {/* Scoped bright cool-neutral computer lab fill */}
+      <hemisphereLight args={["#F8FBFF", "#C2BEB6", 0.82]} />
+      <pointLight
+        position={[0, 2.9, -0.2]}
+        intensity={16}
+        distance={20}
+        decay={1.4}
+        color="#F8FAFF"
+      />
+
       {/* Smooth pale-grey floor flush at Y = 0 */}
       {LAB_LAYOUT.floorBoxes.map((b) => (
         <LabSegment
@@ -448,7 +458,7 @@ export function LaboratoryShell({
               <meshStandardMaterial
                 color={LABORATORY_PALETTE.light}
                 emissive={LABORATORY_PALETTE.light}
-                emissiveIntensity={0.55}
+                emissiveIntensity={1.35}
                 roughness={0.45}
               />
             </mesh>
@@ -540,7 +550,7 @@ export function LaboratoryShell({
         <LabSwivelChair
           name="lab-instructor-chair"
           position={LAB_INSTRUCTOR_CHAIR_POS}
-          rotationY={Math.PI / 2}
+          rotationY={-Math.PI / 2}
         />
 
         <LabMentorFigure
