@@ -56,6 +56,24 @@ export type {
   CommuteWindowBay,
 } from "./commute-profile";
 export {
+  buildGymPhysicalLayout,
+  findGymWallOverlaps,
+  GYM_FLOOR_ZONES,
+  GYM_INTERIOR_ENVELOPE,
+  GYM_NORMALIZED_HULL,
+  GYM_PALETTE,
+  GYM_PROFILE_SPEC,
+  GYM_WINDOW_BAYS,
+  isGymChapterId,
+  isGymRoomId,
+} from "./gym-profile";
+export type {
+  GymBoxSegment,
+  GymPhysicalLayout,
+  GymProfileSpec,
+  GymWindowBay,
+} from "./gym-profile";
+export {
   buildLaboratoryPhysicalLayout,
   findLaboratoryWallOverlaps,
   isLaboratoryChapterId,
@@ -76,6 +94,24 @@ export type {
   LaboratoryProfileSpec,
   LaboratoryWindowBay,
 } from "./laboratory-profile";
+export {
+  buildLibraryPhysicalLayout,
+  findLibraryWallOverlaps,
+  isLibraryChapterId,
+  isLibraryRoomId,
+  LIBRARY_BOOK_PALETTE,
+  LIBRARY_INTERIOR_ENVELOPE,
+  LIBRARY_NORMALIZED_HULL,
+  LIBRARY_PALETTE,
+  LIBRARY_PROFILE_SPEC,
+  LIBRARY_WINDOW_BAYS,
+} from "./library-profile";
+export type {
+  LibraryBoxSegment,
+  LibraryPhysicalLayout,
+  LibraryProfileSpec,
+  LibraryWindowBay,
+} from "./library-profile";
 export {
   buildWorkspacePhysicalLayout,
   findWorkspaceWallOverlaps,

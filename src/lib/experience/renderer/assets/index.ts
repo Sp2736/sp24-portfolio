@@ -81,6 +81,29 @@ export type {
   CoachSeatSlot,
 } from "./commute-seat-layout";
 export {
+  isGymAmbientActive,
+  sampleBenchPressOffset,
+  sampleCablePullOffset,
+  sampleCurlAngle,
+  sampleLegLeverAngle,
+  sampleTurfStretchAngle,
+} from "./gym-ambient";
+export {
+  GYM_EQUIPMENT_ANCHORS,
+  GYM_LIGHT_POSITIONS_X,
+  validateGymLayout,
+} from "./gym-layout";
+export { GYM_ACTORS, validateGymPeople } from "./gym-people";
+export type { GymActorId, GymActorSpec } from "./gym-people";
+export {
+  GYM_DUMBBELLS,
+  GYM_HELD_BY_GP1,
+  GYM_HELD_BY_GP2,
+  GYM_RACKED_DUMBBELLS,
+  validateGymWeights,
+} from "./gym-weights";
+export type { GymDumbbellOwner, GymDumbbellSpec } from "./gym-weights";
+export {
   isLaboratoryAmbientActive,
   LAB_FAN_REV_PER_SEC,
   sampleLabFanAngleRad,
@@ -119,6 +142,53 @@ export {
   LAB_SCREEN_VARIANTS,
 } from "./laboratory-screens";
 export type { LabScreenVariant } from "./laboratory-screens";
+export {
+  isLibraryAmbientActive,
+  LIBRARY_FAN_REV_PER_SEC,
+  LIBRARY_PICK_CYCLE_SEC,
+  sampleBookPickState,
+  sampleLibraryFanAngleRad,
+} from "./library-ambient";
+export type { BookPickPhase, BookPickSample } from "./library-ambient";
+export {
+  generateLibraryStaticBooks,
+  LIB_PICK_BOOK_A,
+  LIB_READER_OPEN_BOOK,
+  LIBRARY_STATIC_BOOKS_A,
+  LIBRARY_STATIC_BOOKS_B,
+  LIBRARY_STATIC_BOOKS_C,
+  LIBRARY_TOTAL_STATIC_BOOKS,
+} from "./library-books";
+export type { LibraryBookInstance, ReservedBookSpec } from "./library-books";
+export {
+  LIBRARY_AISLE_AB_WIDTH_Z,
+  LIBRARY_AISLE_BC_WIDTH_Z,
+  LIBRARY_FAN_POSITIONS,
+  LIBRARY_RACKS,
+  LIBRARY_ROUND_TABLE,
+  LIBRARY_STANDING_ANCHORS,
+  LIBRARY_STUDY_SEATS,
+  LIBRARY_TUBE_X_POSITIONS,
+  validateLibraryLayout,
+} from "./library-layout";
+export type {
+  LibraryRackId,
+  LibraryRackSpec,
+  LibraryStandingAnchor,
+  LibraryStudySeat,
+  StandingReaderId,
+  StudySeatId,
+} from "./library-layout";
+export {
+  LIBRARY_SEATED_STUDENTS,
+  LIBRARY_STANDING_READERS,
+  validateLibraryPeople,
+} from "./library-people";
+export type {
+  LibraryLaptopScreenVariant,
+  LibrarySeatedStudent,
+  LibraryStandingReader,
+} from "./library-people";
 export {
   isWorkspaceAmbientActive,
   sampleWorkspaceClockAngles,

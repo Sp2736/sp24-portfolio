@@ -20,14 +20,22 @@ import {
   isClassroomChapterId,
 } from "@/lib/experience/renderer/room/classroom-profile";
 import {
+  isGymChapterId,
+} from "@/lib/experience/renderer/room/gym-profile";
+import {
   isLaboratoryChapterId,
 } from "@/lib/experience/renderer/room/laboratory-profile";
+import {
+  isLibraryChapterId,
+} from "@/lib/experience/renderer/room/library-profile";
 import {
   isWorkspaceChapterId,
 } from "@/lib/experience/renderer/room/workspace-profile";
 import { isCommuteAmbientActive } from "@/lib/experience/renderer/assets/commute-ambient";
 import { isClassroomAmbientActive } from "@/lib/experience/renderer/assets/classroom-ambient";
+import { isGymAmbientActive } from "@/lib/experience/renderer/assets/gym-ambient";
 import { isLaboratoryAmbientActive } from "@/lib/experience/renderer/assets/laboratory-ambient";
+import { isLibraryAmbientActive } from "@/lib/experience/renderer/assets/library-ambient";
 import { isWorkspaceAmbientActive } from "@/lib/experience/renderer/assets/workspace-ambient";
 import {
   createTransitionLifecycle,
@@ -53,6 +61,8 @@ export type RoomShellProfile =
   | "commute"
   | "classroom"
   | "laboratory"
+  | "library"
+  | "gym"
   | "workspace"
   | "standard";
 
@@ -125,6 +135,8 @@ function getProfileForChapter(chapterId: ChapterId): RoomShellProfile {
   if (isCommuteChapterId(chapterId)) return "commute";
   if (isClassroomChapterId(chapterId)) return "classroom";
   if (isLaboratoryChapterId(chapterId)) return "laboratory";
+  if (isLibraryChapterId(chapterId)) return "library";
+  if (isGymChapterId(chapterId)) return "gym";
   if (isWorkspaceChapterId(chapterId)) return "workspace";
   return "standard";
 }
@@ -133,11 +145,13 @@ function resolveForChapter(
   chapterId: ChapterId,
   fallbackEnvelope: BoundingBox3,
 ): readonly SceneObjectTarget[] {
-  // Commute, Classroom, Laboratory, and Workspace profiles own their custom assemblies directly.
+  // Commute, Classroom, Laboratory, Library, Gym, and Workspace profiles own their custom assemblies directly.
   if (
     isCommuteChapterId(chapterId) ||
     isClassroomChapterId(chapterId) ||
     isLaboratoryChapterId(chapterId) ||
+    isLibraryChapterId(chapterId) ||
+    isGymChapterId(chapterId) ||
     isWorkspaceChapterId(chapterId)
   ) {
     return [];
@@ -146,9 +160,12 @@ function resolveForChapter(
     chapterId,
     fallbackEnvelope,
   );
+  // Reuse closing bedroom-night placements when rendering creative inside Bedroom B01.
+  const targetChapterId: ChapterId =
+    chapterId === "creative" ? "closing" : chapterId;
   return resolveTransitionTargets(
     experienceRegistry,
-    chapterId,
+    targetChapterId,
     envelope,
     validationOpts,
   ).targets;
@@ -197,6 +214,16 @@ export function AnimatedRoomObjects({
           reducedMotion,
         }) ||
         isLaboratoryAmbientActive({
+          profile: lastProfileRef.current,
+          documentVisible,
+          reducedMotion,
+        }) ||
+        isLibraryAmbientActive({
+          profile: lastProfileRef.current,
+          documentVisible,
+          reducedMotion,
+        }) ||
+        isGymAmbientActive({
           profile: lastProfileRef.current,
           documentVisible,
           reducedMotion,

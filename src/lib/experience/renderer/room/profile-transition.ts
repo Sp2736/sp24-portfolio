@@ -2,7 +2,9 @@ import { clampUnit, smoothstep } from "../transition/config";
 import { BEDROOM_PROFILE_SPEC } from "./bedroom-profile";
 import { CLASSROOM_NORMALIZED_HULL } from "./classroom-profile";
 import { COMMUTE_PROFILE_SPEC } from "./commute-profile";
+import { GYM_NORMALIZED_HULL } from "./gym-profile";
 import { LABORATORY_NORMALIZED_HULL } from "./laboratory-profile";
+import { LIBRARY_NORMALIZED_HULL } from "./library-profile";
 import { WORKSPACE_NORMALIZED_HULL } from "./workspace-profile";
 import { PERMANENT_ROOM_SPEC } from "./room-spec";
 
@@ -11,6 +13,8 @@ export type StageProfileKind =
   | "commute"
   | "classroom"
   | "laboratory"
+  | "library"
+  | "gym"
   | "workspace"
   | "standard";
 
@@ -47,6 +51,16 @@ export const PROFILE_DIMENSIONS: Readonly<
     widthX: LABORATORY_NORMALIZED_HULL.widthX,
     depthZ: LABORATORY_NORMALIZED_HULL.depthZ,
     heightY: LABORATORY_NORMALIZED_HULL.heightY,
+  }),
+  library: Object.freeze({
+    widthX: LIBRARY_NORMALIZED_HULL.widthX,
+    depthZ: LIBRARY_NORMALIZED_HULL.depthZ,
+    heightY: LIBRARY_NORMALIZED_HULL.heightY,
+  }),
+  gym: Object.freeze({
+    widthX: GYM_NORMALIZED_HULL.widthX,
+    depthZ: GYM_NORMALIZED_HULL.depthZ,
+    heightY: GYM_NORMALIZED_HULL.heightY,
   }),
   workspace: Object.freeze({
     widthX: WORKSPACE_NORMALIZED_HULL.widthX,
