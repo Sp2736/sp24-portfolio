@@ -142,6 +142,16 @@ export function ClassroomShell({
 
   return (
     <group name="classroom-c02-normalized" scale={[s, s, s]}>
+      {/* Scoped bright daylight + fluorescent classroom fill */}
+      <hemisphereLight args={["#FFFFFF", "#C0BCB2", 0.78]} />
+      <pointLight
+        position={[0.2, 2.9, -0.3]}
+        intensity={16}
+        distance={20}
+        decay={1.4}
+        color="#FFFDF5"
+      />
+
       {/* Smooth olive-grey classroom floor flush at Y = 0 */}
       {CLASSROOM_LAYOUT.floorBoxes.map((b) => (
         <ClassroomSegment
@@ -311,7 +321,7 @@ export function ClassroomShell({
               <meshStandardMaterial
                 color={CLASSROOM_PALETTE.tubeEmissive}
                 emissive={CLASSROOM_PALETTE.tubeEmissive}
-                emissiveIntensity={0.6}
+                emissiveIntensity={1.35}
                 roughness={0.4}
               />
             </mesh>
