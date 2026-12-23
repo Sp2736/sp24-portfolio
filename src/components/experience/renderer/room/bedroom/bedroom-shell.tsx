@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useRef } from "react";
 import * as THREE from "three";
+import type { LightingPreset } from "@/domain";
 import {
   BEDROOM_PALETTE,
   BEDROOM_PROFILE_SPEC,
@@ -20,6 +21,7 @@ export type BedroomQaView = "primary" | "photo-a" | "photo-b" | "full";
 
 export type BedroomShellProps = {
   qaView?: BedroomQaView;
+  lighting?: LightingPreset;
 };
 
 const BEDROOM_LAYOUT = buildBedroomPhysicalLayout(BEDROOM_PROFILE_SPEC);
@@ -281,7 +283,8 @@ function GuitarSoftCase({
  * Primary public cutaway shows W1 + W2 + ivory floor (hiding W3 & ceiling so
  * nothing floats or occludes the fixed +X/+Z camera). QA views expose W3 / ceiling.
  */
-export function BedroomShell({ qaView = "primary" }: BedroomShellProps) {
+export function BedroomShell({ qaView = "primary", lighting = "morning" }: BedroomShellProps) {
+  const isNight = lighting === "night";
   const tileTex = useLocalTexture(BEDROOM_TEXTURES.ivoryTile, {
     repeatX: BEDROOM_PROFILE_SPEC.interiorWidth / BEDROOM_PROFILE_SPEC.tileSize,
     repeatY: BEDROOM_PROFILE_SPEC.interiorDepth / BEDROOM_PROFILE_SPEC.tileSize,
@@ -318,6 +321,22 @@ export function BedroomShell({ qaView = "primary" }: BedroomShellProps) {
 
   return (
     <group name="bedroom-b01-shell">
+      {/* Scoped realistic bedroom fill: bright morning sunlight vs warm cozy night lamp */}
+      <hemisphereLight
+        args={[
+          isNight ? "#E6ECF5" : "#FFFBF2",
+          isNight ? "#8E8A82" : "#D4CEC0",
+          isNight ? 0.65 : 0.82,
+        ]}
+      />
+      <pointLight
+        position={[0.2, 2.45, 0.35]}
+        intensity={isNight ? 9.5 : 10.5}
+        distance={14}
+        decay={1.4}
+        color={isNight ? "#FFDFA8" : "#FFF6E8"}
+      />
+
       {/* Ivory tiled floor flush at Y = 0 */}
       {BEDROOM_LAYOUT.floorBoxes.map((b) => (
         <mesh key={b.id} name={b.id} position={[...b.center]} receiveShadow>

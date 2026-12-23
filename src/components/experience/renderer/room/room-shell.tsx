@@ -79,7 +79,7 @@ export function RoomShell({ lighting, intent }: RoomShellProps) {
       {activeProfile === "bedroom" ? (
         <>
           <RoomFoundation boxes={SHARED_PLINTH_ONLY} />
-          <BedroomShell qaView="primary" />
+          <BedroomShell qaView="primary" lighting={lighting} />
         </>
       ) : activeProfile === "commute" ? (
         <>
