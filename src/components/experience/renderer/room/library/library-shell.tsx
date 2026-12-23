@@ -129,6 +129,16 @@ export function LibraryShell({
 
   return (
     <group name="library-c05-normalized" scale={[s, s, s]}>
+      {/* Scoped luminous afternoon reading-hall fill */}
+      <hemisphereLight args={["#FFFCF5", "#C8C3B8", 0.8]} />
+      <pointLight
+        position={[0, 2.9, 0.1]}
+        intensity={16}
+        distance={20}
+        decay={1.4}
+        color="#FFFBF0"
+      />
+
       {/* Smooth pale institutional floor flush at Y = 0 */}
       {LIB_LAYOUT.floorBoxes.map((b) => (
         <LibSegment
@@ -257,7 +267,7 @@ export function LibraryShell({
               <meshStandardMaterial
                 color={LIBRARY_PALETTE.light}
                 emissive={LIBRARY_PALETTE.light}
-                emissiveIntensity={0.55}
+                emissiveIntensity={1.35}
                 roughness={0.45}
               />
             </mesh>
