@@ -17,6 +17,8 @@ import {
   buildBedroomPhysicalLayout,
   computeAabbOverlap,
   findWallSegmentOverlaps,
+  isBedroomChapterId,
+  isBedroomRoomId,
 } from "../../src/lib/experience/renderer/room";
 
 describe("bedroom-reconstruction (Reference Room B01)", () => {
@@ -101,13 +103,17 @@ describe("bedroom-reconstruction (Reference Room B01)", () => {
     assert.ok(leftStorage.min[2] > bed.max[2], "left storage sits toward foot end of bed");
   });
 
-  it("keeps morning and closing bedroom placements strictly identical", () => {
+  it("keeps morning and closing bedroom placements strictly identical and maps creative to Bedroom B01", () => {
     const morning = experienceRegistry.rooms.find((r) => r.id === "bedroom")!;
     const closing = experienceRegistry.rooms.find((r) => r.id === "bedroom-night")!;
     assert.deepEqual(closing.placements, morning.placements);
     assert.equal(morning.environment.lighting, "morning");
     assert.equal(closing.environment.lighting, "night");
     assert.equal(BEDROOM_OBJECT_IDS.length, 5);
+    assert.equal(isBedroomChapterId("morning"), true);
+    assert.equal(isBedroomChapterId("creative"), true);
+    assert.equal(isBedroomChapterId("closing"), true);
+    assert.equal(isBedroomRoomId("creative-studio"), true);
   });
 
   it("ships compact original derived textures (< 1 MiB) and zero raw reference images in public/", () => {

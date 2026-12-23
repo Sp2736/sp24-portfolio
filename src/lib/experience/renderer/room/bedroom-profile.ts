@@ -144,11 +144,19 @@ export const BEDROOM_INTERIOR_ENVELOPE: BoundingBox3 = Object.freeze({
 });
 
 export function isBedroomRoomId(roomId: string): boolean {
-  return roomId === "bedroom" || roomId === "bedroom-night";
+  return (
+    roomId === "bedroom" ||
+    roomId === "bedroom-night" ||
+    roomId === "creative-studio"
+  );
 }
 
 export function isBedroomChapterId(chapterId: string): boolean {
-  return chapterId === "morning" || chapterId === "closing";
+  return (
+    chapterId === "morning" ||
+    chapterId === "creative" ||
+    chapterId === "closing"
+  );
 }
 
 export function bedroomLocalToStage(localPos: Vec3): Vec3 {
