@@ -122,6 +122,23 @@ export function WorkspaceShell({
 
   return (
     <group name="workspace-c04-normalized" scale={[s, s, s]}>
+      {/* Scoped warm late-night home room light + subtle dual-screen cool fill */}
+      <hemisphereLight args={["#F0F4FA", "#A8A092", 0.78]} />
+      <pointLight
+        position={[0.15, 2.45, 0.0]}
+        intensity={12}
+        distance={16}
+        decay={1.4}
+        color="#FFF0D6"
+      />
+      <pointLight
+        position={[-1.4, 1.18, -0.1]}
+        intensity={2.2}
+        distance={3.2}
+        decay={1.8}
+        color="#CBE4F6"
+      />
+
       {/* Smooth cream/beige tiled floor flush at Y = 0 */}
       {WS_LAYOUT.floorBoxes.map((b) => (
         <WsSegment
@@ -274,7 +291,7 @@ export function WorkspaceShell({
           <meshStandardMaterial
             color={WORKSPACE_PALETTE.lightEmissive}
             emissive={WORKSPACE_PALETTE.lightEmissive}
-            emissiveIntensity={0.65}
+            emissiveIntensity={1.35}
             roughness={0.45}
           />
         </mesh>
